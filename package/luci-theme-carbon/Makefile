@@ -38,6 +38,13 @@ if [ "$${PKG_UPGRADE}" = 1 ] || [ "$$1" = upgrade ]; then exit 0; fi
 exit 0
 endef
 
+# luci.mk copies root/ files preserving the source mode; the rpcd shell plugin
+# must be executable for rpcd to spawn it. Upstream git tracks it 644, so force
+# the execute bit on the build-tree copy before packaging.
+define Build/Prepare/luci-theme-carbon
+	chmod 0755 $(PKG_BUILD_DIR)/root/usr/libexec/rpcd/luci.carbon_update
+endef
+
 include $(TOPDIR)/feeds/luci/luci.mk
 
 # call BuildPackage - OpenWrt buildroot signature
